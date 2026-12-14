@@ -2,61 +2,151 @@
 <html lang="tg">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#08090d"><title>ZEHN AI</title>
+<meta name="theme-color" content="#080808"><title>ZEHN AI — Premium Workspace</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#08090d;--surface:#11131a;--surface2:#171a23;--line:#292d39;--gold:#d9b568;--gold2:#f4dfa8;--muted:#8d93a2;--white:#f7f5ef}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -12%,#493719 0,#17151a 28%,var(--bg) 67%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button,textarea{font:inherit}.app{max-width:850px;margin:auto;min-height:100vh;padding:16px 15px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.top{display:flex;align-items:center;justify-content:space-between;padding:5px 1px 17px}.brand{display:flex;align-items:center;gap:11px}.mark{height:44px;width:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f6e2a9,#a77a2d);color:#17120a;font-size:21px;font-weight:950;box-shadow:0 8px 30px #d5ae5a33}.brand b{letter-spacing:2.5px;font-size:16px}.brand small{display:block;color:#9b9aa0;font-size:9px;letter-spacing:2px;margin-top:4px}.online{font-size:10px;letter-spacing:1px;color:#b9d7a4;border:1px solid #45543c;background:#172018;padding:7px 10px;border-radius:30px}
-.hero{border:1px solid #5a482a88;border-radius:23px;padding:21px 19px;background:linear-gradient(115deg,#292216,#171820 65%,#12141a);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:15px;top:-28px;font-size:145px;color:#e5c4770b}.kicker{font-size:9px;letter-spacing:2.8px;color:var(--gold);font-weight:800}.hero h1{font-size:30px;line-height:1.12;margin:12px 0 8px;letter-spacing:-1px;max-width:500px}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{font-size:12px;line-height:1.6;color:#b0b0b6;margin:0;max-width:460px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 20px}.metric{border:1px solid var(--line);border-radius:14px;padding:10px;background:#11131bbd}.metric b{display:block;font-size:12px;color:#e8d39e}.metric small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
-.heading{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 10px}.heading b{font-size:11px;letter-spacing:1.2px}.heading span{font-size:10px;color:var(--muted)}
-.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.agent{border:1px solid var(--line);border-radius:17px;padding:13px;background:linear-gradient(145deg,#191c25,#101219);color:var(--white);text-align:left;min-height:95px;cursor:pointer;transition:.2s}.agent.active{border-color:#c7a456;background:linear-gradient(145deg,#332819,#191710);box-shadow:inset 0 0 0 1px #d9b56828,0 8px 25px #0005}.agent .ico{font-size:20px;color:var(--gold2)}.agent strong{display:block;font-size:12px;margin-top:8px}.agent small{display:block;color:#969ba8;font-size:9px;margin-top:4px}
-.chat{margin-top:17px;border:1px solid #34313a;border-radius:20px;background:#0f1117;overflow:hidden;display:flex;flex-direction:column;min-height:270px;flex:1}.chathead{padding:13px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chathead b{font-size:11px;color:#ead6a5}.chathead small{font-size:9px;color:#858a96;letter-spacing:1px}#messages{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:170px;max-height:38vh;overflow:auto}.msg{max-width:88%;font-size:12px;line-height:1.6;padding:11px 13px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{align-self:flex-start;background:#1a1d26;border:1px solid #303542;color:#eee}.msg.user{align-self:flex-end;background:linear-gradient(130deg,#6a5024,#3d301b);color:#fff2d1}.empty{margin:auto;text-align:center;color:#9296a1;font-size:12px;line-height:1.7;padding:22px}
-.composer{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#141720}.composer textarea{flex:1;min-height:44px;max-height:115px;resize:none;border:1px solid #343947;background:#0d1017;color:white;border-radius:13px;padding:12px;font-size:12px;outline:none}.composer textarea:focus{border-color:#b48e4b}.send{width:47px;border:0;border-radius:13px;background:linear-gradient(145deg,#f4dfa8,#b58b43);color:#18130a;font-size:19px;font-weight:900}
-.footer{text-align:center;color:#6f7380;font-size:9px;letter-spacing:1.6px;padding:13px 0 2px}
-.gate{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 0,#3d2d15,#090a0e 65%);display:none;align-items:center;justify-content:center;padding:22px}.gate-card{width:min(430px,100%);border:1px solid #6b542f;border-radius:25px;background:linear-gradient(145deg,#1b1a1b,#101219);padding:26px 22px;text-align:center;box-shadow:0 25px 80px #0009}.gate-icon{font-size:38px}.gate-card h2{font-size:23px;margin:13px 0 8px}.gate-card p{font-size:12px;color:#b0b1b8;line-height:1.7}.gate-btn{display:block;width:100%;padding:14px;border-radius:13px;margin-top:11px;text-decoration:none;font-size:12px;font-weight:800}.join{background:linear-gradient(120deg,#f2dda5,#b88b42);color:#17120a}.verify{background:#252a35;border:1px solid #3d4351;color:#f5e7c5}.gate-note{font-size:10px;color:#838895;margin-top:14px}
-@media(min-width:620px){.app{padding-top:25px}.hero{padding:28px}.hero h1{font-size:39px}.agents{grid-template-columns:repeat(5,minmax(0,1fr))}.agent{min-height:112px}.metrics{max-width:460px}}
-</style></head>
+:root{color-scheme:dark;--bg:#080808;--panel:#111111;--panel2:#171717;--panel3:#202020;--line:#2b2925;--gold:#e2b95f;--gold2:#ffe2a0;--muted:#96928a;--white:#f8f5ed;--green:#8ac28b}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#382812 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:780px;margin:auto;min-height:100vh;padding:12px 14px calc(92px + env(safe-area-inset-bottom))}
+.topbar{height:54px;display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.brand{display:flex;align-items:center;gap:10px}.brandmark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#ffe8ad,#b47d25);display:grid;place-items:center;color:#161008;font-size:23px;font-weight:1000;box-shadow:0 0 24px #e2b95f30}.brandname{font-size:16px;font-weight:850;letter-spacing:2px}.brandname span{color:var(--gold)}.brandtag{display:block;font-size:8px;letter-spacing:2px;color:#8f887b;margin-top:3px}.topright{display:flex;align-items:center;gap:8px}.status{font-size:9px;letter-spacing:1px;border:1px solid #374332;background:#141b13;color:#a8d29c;border-radius:20px;padding:7px 9px}.avatar{width:36px;height:36px;border:1px solid #9c783b;border-radius:50%;display:grid;place-items:center;background:#211b10;color:var(--gold2);font-weight:800}
+.view{display:none;animation:fade .22s ease}.view.active{display:block}@keyframes fade{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid #6c5128;border-radius:23px;padding:23px 20px;min-height:190px;background:linear-gradient(110deg,#20190e 0%,#111 57%,#21180c 100%);box-shadow:inset 0 0 36px #e2b95f0b}.hero:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #d8ad5730;border-radius:50%;right:-70px;top:-50px;box-shadow:0 0 0 17px #d8ad5708,0 0 0 36px #d8ad5705}.hero:after{content:"Z";position:absolute;right:22px;top:20px;font-size:140px;line-height:1;font-weight:950;color:#e2b95f12;text-shadow:0 0 45px #e2b95f22}.eyebrow{font-size:9px;letter-spacing:2.5px;color:var(--gold);font-weight:800;position:relative;z-index:1}.hero h1{font-size:29px;line-height:1.12;letter-spacing:-.8px;margin:13px 0 9px;max-width:390px;position:relative;z-index:1}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{font-size:11px;color:#b5afa2;line-height:1.6;max-width:300px;margin:0;position:relative;z-index:1}.hero-actions{display:flex;gap:8px;margin-top:18px;position:relative;z-index:1}.primary{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#f7dfa1,#b9842f);color:#1a1206;font-size:11px;font-weight:850;box-shadow:0 5px 20px #d5a94b24}.secondary{border:1px solid #5a4a2d;background:#17130d;border-radius:12px;padding:10px 13px;color:#e8d5aa;font-size:11px;font-weight:700}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}.sectionhead strong{font-size:11px;letter-spacing:1.3px}.sectionhead button{background:none;border:0;color:var(--gold);font-size:10px}
+.quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick{min-height:91px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#191919,#101010);padding:13px;text-align:left;display:flex;gap:11px;align-items:center;transition:.18s}.quick:active,.toolcard:active{transform:scale(.98)}.quickicon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#3b2b12,#1b160e);border:1px solid #80602c;color:var(--gold2);font-size:20px;flex-shrink:0}.quick b{font-size:11px;display:block}.quick small{font-size:9px;color:var(--muted);display:block;margin-top:5px;line-height:1.35}
+.promptbox{display:flex;gap:8px;padding:8px;border:1px solid #9d7938;border-radius:16px;background:#13110d;box-shadow:0 0 24px #d6a84a12}.promptbox input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:white;padding:0 8px;font-size:11px}.promptbox button{width:40px;height:40px;border:0;border-radius:12px;background:linear-gradient(145deg,#f7dfa1,#b9842f);color:#171006;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.stat{border:1px solid var(--line);border-radius:13px;background:#111;padding:11px}.stat b{display:block;color:var(--gold2);font-size:14px}.stat small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.list{display:flex;flex-direction:column;gap:8px}.listrow{width:100%;border:1px solid var(--line);border-radius:14px;background:#121212;padding:12px;display:flex;align-items:center;gap:11px;text-align:left}.listicon{width:38px;height:38px;border-radius:11px;background:#211b10;color:var(--gold);display:grid;place-items:center;font-size:17px}.listrow b{font-size:11px;display:block}.listrow small{font-size:9px;color:var(--muted);display:block;margin-top:4px}.listrow .arrow{margin-left:auto;color:#a98a50}
+.pagehead{padding:8px 2px 17px}.pagehead .eyebrow{margin-bottom:9px}.pagehead h2{font-size:25px;margin:0 0 6px;letter-spacing:-.5px}.pagehead p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.chatlayout{border:1px solid var(--line);border-radius:19px;overflow:hidden;background:#101010}.agentstrip{display:flex;gap:7px;padding:11px;overflow-x:auto;border-bottom:1px solid var(--line)}.agentpill{white-space:nowrap;border:1px solid #37322a;border-radius:20px;background:#181818;padding:8px 11px;font-size:10px;color:#c8c0b1}.agentpill.active{background:#382b15;border-color:#a37a34;color:#ffe4a4}.messages{height:min(48vh,470px);min-height:260px;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:88%;padding:11px 13px;border-radius:14px;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.ai{align-self:flex-start;background:#1d1d1d;border:1px solid #333;color:#eee}.bubble.user{align-self:flex-end;background:linear-gradient(135deg,#60471d,#3b2c15);color:#fff1ce}.bubble .time{display:block;color:#9c927f;font-size:8px;margin-top:5px}.chatcomposer{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line);background:#151515}.chatcomposer textarea{flex:1;min-width:0;resize:none;min-height:43px;max-height:110px;border:1px solid #38342d;border-radius:12px;background:#0b0b0b;color:white;padding:12px;font-size:11px;outline:none}.chatcomposer button{width:44px;border:0;border-radius:12px;background:linear-gradient(145deg,#f7dfa1,#b9842f);color:#171006;font-size:17px}
+.toolsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.toolcard{border:1px solid #393127;border-radius:18px;background:linear-gradient(145deg,#1b1915,#111);padding:15px;text-align:left;min-height:143px;position:relative;overflow:hidden}.toolcard:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #d6ad5520;border-radius:50%;right:-30px;top:-25px}.toolcard .toolico{font-size:25px;color:var(--gold2)}.toolcard b{display:block;font-size:12px;margin-top:14px}.toolcard small{display:block;color:var(--muted);font-size:9px;line-height:1.45;margin-top:5px}.toolbadge{position:absolute;right:9px;bottom:10px;font-size:8px;color:#bfa36b}
+.projectempty{border:1px dashed #51432c;border-radius:17px;padding:27px 18px;text-align:center;background:#111}.projectempty .big{font-size:32px}.projectempty b{display:block;font-size:12px;margin-top:9px}.projectempty p{font-size:10px;color:var(--muted);line-height:1.5}
+.profilecard{border:1px solid #6a512c;border-radius:19px;background:linear-gradient(135deg,#21190e,#111);padding:18px;display:flex;align-items:center;gap:13px}.profileavatar{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#f6dfa1,#956622);display:grid;place-items:center;color:#191006;font-size:22px;font-weight:900}.profilecard b{font-size:13px}.profilecard small{display:block;color:#b4a78d;font-size:10px;margin-top:5px}.setting{display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid #272727;font-size:11px}.setting:last-child{border:0}.setting span:last-child{color:var(--gold2);font-size:10px}
+.notice{border:1px solid #5d4927;background:#211a10;border-radius:14px;padding:12px;color:#e7d4a9;font-size:10px;line-height:1.55;margin-top:12px}.formfield{display:block;margin-top:13px}.formfield label{display:block;color:#bdb4a3;font-size:10px;margin-bottom:7px}.formfield input,.formfield textarea,.formfield select{width:100%;background:#0b0b0b;color:white;border:1px solid #39342a;border-radius:12px;padding:12px;font-size:11px;outline:none}.formfield textarea{min-height:90px;resize:vertical}
+.bottomnav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:0;width:min(780px,100%);padding:9px 7px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:#101010f2;backdrop-filter:blur(18px);border:1px solid #38332a;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px #0009}.navbtn{border:0;background:transparent;color:#85817a;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 1px;font-size:8px}.navbtn .navico{font-size:18px}.navbtn.active{color:var(--gold2)}.navbtn.active .navico{filter:drop-shadow(0 0 7px #e2b95f)}
+.gate{position:fixed;inset:0;z-index:20;background:#080808f5;display:none;align-items:center;justify-content:center;padding:20px}.gate.show{display:flex}.gatebox{width:min(420px,100%);border:1px solid #85622e;border-radius:23px;background:linear-gradient(145deg,#21190e,#101010);padding:25px;text-align:center}.gatebox h2{font-size:22px}.gatebox p{font-size:11px;color:#b5ad9f;line-height:1.6}.gatebox a,.gatebox button{display:block;width:100%;padding:13px;border-radius:12px;margin-top:10px;font-size:11px;font-weight:800;text-decoration:none}.gatejoin{background:linear-gradient(135deg,#f7dfa1,#b9842f);color:#1a1206}.gatecheck{border:1px solid #66502c;background:#19150f;color:#f2d99e}
+@media(min-width:620px){.shell{padding-top:20px}.hero{padding:29px;min-height:210px}.hero h1{font-size:38px}.quickgrid{grid-template-columns:repeat(3,1fr)}.toolsgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
 <body>
-<main class="app">
-<header class="top"><div class="brand"><div class="mark">Z</div><div><b>ZEHN AI</b><small>INTELLIGENCE STUDIO</small></div></div><div class="online">● SYSTEM ONLINE</div></header>
-<section class="hero"><div class="kicker">YOUR PRIVATE AI WORKSPACE</div><h1>Идеяро ба <em>натиҷа</em><br>табдил деҳ.</h1><p>Як платформа барои эҷод, технология ва рушди шахсӣ. Мутахассиси худро интихоб кун ва оғоз намо.</p></section>
-<section class="metrics"><div class="metric"><b>05 AGENTS</b><small>Мутахассисони AI</small></div><div class="metric"><b>03 LANGUAGES</b><small>TG · RU · EN</small></div><div class="metric"><b>24 / 7</b><small>Дастрасии онлайн</small></div></section>
-<div class="heading"><b>ИНТИХОБИ МУТАХАССИС</b><span>01 / 05</span></div>
-<section class="agents">
-<button class="agent active" data-agent="manager"><span class="ico">✦</span><strong>AI Manager</strong><small>Ёрдамчии универсалӣ</small></button>
-<button class="agent" data-agent="developer"><span class="ico">⌘</span><strong>Developer</strong><small>Код ва технология</small></button>
-<button class="agent" data-agent="designer"><span class="ico">◈</span><strong>Designer</strong><small>Дизайн ва бренд</small></button>
-<button class="agent" data-agent="marketer"><span class="ico">↗</span><strong>Marketer</strong><small>Маркетинг ва рушд</small></button>
-<button class="agent" data-agent="video_creator"><span class="ico">▶</span><strong>Video Creator</strong><small>Видео ва контент</small></button>
+<div class="shell">
+<header class="topbar"><div class="brand"><div class="brandmark">Z</div><div><div class="brandname">ZEHN <span>AI</span></div><small class="brandtag">PREMIUM INTELLIGENCE</small></div></div><div class="topright"><div class="status">● ONLINE</div><div class="avatar" id="avatar">Z</div></div></header>
+
+<section class="view active" id="view-home">
+<div class="hero"><div class="eyebrow">WELCOME TO YOUR AI STUDIO</div><h1>Эҷод кун.<br><em>Имкониятҳоро</em> кушо.</h1><p>Ҳамаи абзорҳои зеҳни сунъӣ дар як фазои касбӣ. Идеяи худро ба натиҷа табдил деҳ.</p><div class="hero-actions"><button class="primary" data-go="chat">✦ Оғози чат</button><button class="secondary" data-go="tools">Абзорҳои AI</button></div></div>
+<div class="stats"><div class="stat"><b>05</b><small>AI AGENTS</small></div><div class="stat"><b>07</b><small>WORKSPACES</small></div><div class="stat"><b>24/7</b><small>AVAILABLE</small></div></div>
+<div class="sectionhead"><strong>АБЗОРҲОИ МАЪМУЛ</strong><button data-go="tools">Ҳамааш →</button></div>
+<div class="quickgrid">
+<button class="quick" data-tool="image"><span class="quickicon">▧</span><span><b>AI Image</b><small>Эҷоди тасвир бо AI</small></span></button>
+<button class="quick" data-tool="video"><span class="quickicon">▶</span><span><b>AI Video</b><small>Тавлиди видео</small></span></button>
+<button class="quick" data-tool="edit"><span class="quickicon">✂</span><span><b>Монтаж</b><small>Асбобҳои монтаж</small></span></button>
+<button class="quick" data-go="chat"><span class="quickicon">✦</span><span><b>AI Chat</b><small>Суҳбат бо ассистент</small></span></button>
+<button class="quick" data-go="projects"><span class="quickicon">▱</span><span><b>Лоиҳаҳо</b><small>Идоракунии корҳо</small></span></button>
+<button class="quick" data-go="history"><span class="quickicon">◷</span><span><b>Таърихи чат</b><small>Суҳбатҳои гузашта</small></span></button>
+</div>
+<div class="sectionhead"><strong>САВОЛИ ХУДРО НАВИС</strong><button data-go="chat">Кушодани чат →</button></div>
+<div class="promptbox"><input id="homePrompt" placeholder="Масалан: барои Reels сенария соз..."><button id="homeSend">➤</button></div>
+<div class="sectionhead"><strong>ОХИРИН ФАЪОЛИЯТ</strong><button data-go="history">Таърих →</button></div>
+<div class="list" id="homeRecent"><div class="projectempty"><div class="big">✦</div><b>Ҳоло фаъолият нест</b><p>Аввалин суҳбати худро бо ZEHN AI оғоз кун.</p></div></div>
 </section>
-<section class="chat"><div class="chathead"><b id="chatTitle">✦ AI Manager</b><small>ENCRYPTED SESSION</small></div><div id="messages"><div class="empty">Салом! Ман ZEHN AI ҳастам.<br>Имрӯз чӣ месозем?</div></div><div class="composer"><textarea id="prompt" rows="1" placeholder="Паёматро навис..."></textarea><button class="send" id="send">➤</button></div></section>
-<div class="footer">POWERED BY ZEHN AI · BUILT FOR CREATORS</div>
-</main>
-<div class="gate" id="gate"><div class="gate-card"><div class="gate-icon">🔐</div><h2>Аввал ба канал обуна шав</h2><p>Барои истифодаи ZEHN AI ба канали расмии GAPCUT AI обуна шав. Баъд обунаро санҷ ва ба платформа ворид шав.</p><a class="gate-btn join" href="https://t.me/gapcutai" target="_blank">📢 ОБУНА ШУДАН БА КАНАЛ</a><button class="gate-btn verify" id="verify">✓ ОБУНА ШУДАМ — САНҶИШ</button><div class="gate-note" id="gateNote">Дастрасӣ баъди тасдиқи узвият фаъол мешавад.</div></div></div>
+
+<section class="view" id="view-chat">
+<div class="pagehead"><div class="eyebrow">ZEHN AI ASSISTANT</div><h2>Чати зеҳнӣ</h2><p>Мутахассисро интихоб кун ва бо забони худ суҳбат намо.</p></div>
+<div class="chatlayout"><div class="agentstrip" id="agentstrip"><button class="agentpill active" data-agent="manager">✦ Manager</button><button class="agentpill" data-agent="developer">⌘ Developer</button><button class="agentpill" data-agent="designer">◈ Designer</button><button class="agentpill" data-agent="marketer">↗ Marketer</button><button class="agentpill" data-agent="video_creator">▶ Video Creator</button></div><div class="messages" id="messages"><div class="bubble ai">Салом! Ман ZEHN AI ҳастам. Чӣ корро якҷоя иҷро мекунем?</div></div><div class="chatcomposer"><textarea id="chatInput" rows="1" placeholder="Паёматро навис..."></textarea><button id="chatSend">➤</button></div></div>
+<div class="notice">✦ ZEHN AI бо модели пайвастшуда кор мекунад. Ҷавобҳо вобаста ба танзимоти API дастрасанд.</div>
+</section>
+
+<section class="view" id="view-tools">
+<div class="pagehead"><div class="eyebrow">CREATIVE TOOLKIT</div><h2>Абзорҳои AI</h2><p>Фазои ягона барои эҷоди тасвир, видео ва таҳрири контент.</p></div>
+<div class="toolsgrid">
+<button class="toolcard" data-tool="image"><span class="toolico">▧</span><b>AI Image Studio</b><small>Тавлиди тасвир аз рӯи prompt ва идея.</small><span class="toolbadge">IMAGE</span></button>
+<button class="toolcard" data-tool="video"><span class="toolico">▶</span><b>AI Video Studio</b><small>Омода кардани видео аз матн ё тасвир.</small><span class="toolbadge">VIDEO</span></button>
+<button class="toolcard" data-tool="edit"><span class="toolico">✂</span><b>AI монтаж</b><small>Сенария, субтитр ва нақшаи монтаж.</small><span class="toolbadge">EDIT</span></button>
+<button class="toolcard" data-go="chat"><span class="toolico">✦</span><b>AI Chat</b><small>Ёрдамчии универсалӣ ва мутахассисон.</small><span class="toolbadge">CHAT</span></button>
+<button class="toolcard" data-go="projects"><span class="toolico">▱</span><b>Лоиҳаҳо</b><small>Идея ва корҳои худро нигоҳ дор.</small><span class="toolbadge">WORKSPACE</span></button>
+<button class="toolcard" data-go="history"><span class="toolico">◷</span><b>Таърихи чат</b><small>Бозгашт ба суҳбатҳои пешина.</small><span class="toolbadge">HISTORY</span></button>
+</div>
+<div class="notice">AI Image, AI Video ва монтаж ҳоло интерфейси омода доранд. Барои тавлиди воқеӣ бояд API-и мувофиқ пайваст карда шавад.</div>
+</section>
+
+<section class="view" id="view-projects">
+<div class="pagehead"><div class="eyebrow">YOUR WORKSPACE</div><h2>Лоиҳаҳои ман</h2><p>Идеяҳо ва супоришҳои худро дар як ҷо нигоҳ дор.</p></div>
+<div class="promptbox"><input id="projectInput" placeholder="Номи лоиҳаи нав..."><button id="addProject">＋</button></div>
+<div class="sectionhead"><strong>ҲАМАИ ЛОИҲАҲО</strong><span id="projectCount">0 лоиҳа</span></div>
+<div class="list" id="projectList"></div>
+</section>
+
+<section class="view" id="view-history">
+<div class="pagehead"><div class="eyebrow">YOUR CONVERSATIONS</div><h2>Таърихи чат</h2><p>Суҳбатҳои охирини ту бо ZEHN AI дар ин дастгоҳ.</p></div>
+<div class="list" id="historyList"></div>
+</section>
+
+<section class="view" id="view-profile">
+<div class="pagehead"><div class="eyebrow">ACCOUNT & PREFERENCES</div><h2>Профил ва танзимот</h2><p>Маълумоти аккаунт ва танзимоти барнома.</p></div>
+<div class="profilecard"><div class="profileavatar" id="profileAvatar">Z</div><div><b id="profileName">ZEHN AI User</b><small id="profileHandle">Telegram Mini App member</small></div></div>
+<div class="sectionhead"><strong>ТАНЗИМОТ</strong></div>
+<div class="list" style="border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#111">
+<div class="setting"><span>Забони интерфейс</span><span>Тоҷикӣ ▾</span></div>
+<div class="setting"><span>Намуди зоҳирӣ</span><span>Dark / Gold</span></div>
+<div class="setting"><span>Канал</span><span>@gapcutai ↗</span></div>
+<div class="setting"><span>Версияи барнома</span><span>1.0.0</span></div>
+</div>
+<div class="notice">Аккаунт тавассути Telegram муайян карда мешавад. Маълумоти профил аз Telegram Mini App гирифта мешавад.</div>
+</section>
+
+<section class="view" id="view-tool-detail">
+<div class="pagehead"><button id="backTools" class="secondary" style="margin-bottom:15px">← Бозгашт</button><div class="eyebrow" id="toolEyebrow">CREATIVE STUDIO</div><h2 id="toolTitle">AI Image Studio</h2><p id="toolDesc">Идеяи худро ба тасвир табдил деҳ.</p></div>
+<div class="chatlayout" style="padding:15px">
+<div class="notice" style="margin:0">Ин бахш дар интерфейс омода аст. Барои фаъол кардани тавлиди воқеӣ бояд провайдери тасвир/видео ё API-и монтаж пайваст шавад.</div>
+<div class="formfield"><label>Идея ё тавсифи кор</label><textarea id="toolPrompt" placeholder="Тавсифи худро навис..."></textarea></div>
+<div class="formfield"><label>Формат</label><select id="toolFormat"><option>9:16 — Instagram Reels / TikTok</option><option>16:9 — YouTube</option><option>1:1 — Square</option></select></div>
+<button class="primary" id="toolPrepare" style="width:100%;margin-top:15px">Омода кардани prompt</button>
+<div id="toolResult" class="notice" style="display:none"></div>
+</div>
+</section>
+</div>
+
+<nav class="bottomnav">
+<button class="navbtn active" data-nav="home"><span class="navico">⌂</span>Асосӣ</button>
+<button class="navbtn" data-nav="chat"><span class="navico">✦</span>Чат</button>
+<button class="navbtn" data-nav="tools"><span class="navico">▦</span>Абзорҳо</button>
+<button class="navbtn" data-nav="projects"><span class="navico">▱</span>Лоиҳаҳо</button>
+<button class="navbtn" data-nav="profile"><span class="navico">◉</span>Профил</button>
+</nav>
+
+<div class="gate" id="gate"><div class="gatebox"><div style="font-size:35px">🔐</div><h2>Аввал ба канал обуна шав</h2><p>Барои истифодаи ZEHN AI ба канали расмии GAPCUT AI обуна шав. Баъд узвиятро санҷ.</p><a class="gatejoin" href="https://t.me/gapcutai" target="_blank">📢 ОБУНА ШУДАН БА КАНАЛ</a><button class="gatecheck" id="verify">✓ ОБУНА ШУДАМ — САНҶИШ</button><p id="gateNote">Дастрасӣ баъди тасдиқи узвият фаъол мешавад.</p></div></div>
+
 <script>
-(() => {
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();tg.setHeaderColor("#08090d");tg.setBackgroundColor("#08090d");}
-let agent="manager",subscribed=false;
-const names={manager:"✦ AI Manager",developer:"⌘ Developer",designer:"◈ Designer",marketer:"↗ Marketer",video_creator:"▶ Video Creator"};
-const messages=document.getElementById("messages"),prompt=document.getElementById("prompt"),send=document.getElementById("send"),gate=document.getElementById("gate"),gateNote=document.getElementById("gateNote");
-function showGate(){gate.style.display="flex";}
-function hideGate(){gate.style.display="none";}
-function addMessage(text,type){const empty=messages.querySelector(".empty");if(empty)empty.remove();const el=document.createElement("div");el.className="msg "+type;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
-async function checkSubscription(){
-if(!tg?.initData){showGate();gateNote.textContent="Mini App-ро аз дохили Telegram кушо.";return false;}
-gateNote.textContent="Узвият санҷида мешавад…";
-try{const res=await fetch("/api/subscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:tg.initData})});if(!res.ok)throw new Error("Санҷиш иҷро нашуд");const data=await res.json();subscribed=!!data.subscribed;if(subscribed){hideGate();return true;}showGate();gateNote.textContent="Обуна ёфт нашуд. Ба канал обуна шав ва дубора санҷ.";return false;}
-catch(e){showGate();gateNote.textContent="Хатогӣ дар санҷиш. Баъд аз обуна дубора кӯшиш кун.";return false;}
-}
-document.querySelectorAll(".agent").forEach(btn=>btn.addEventListener("click",()=>{if(!subscribed){showGate();return;}document.querySelectorAll(".agent").forEach(x=>x.classList.remove("active"));btn.classList.add("active");agent=btn.dataset.agent;document.getElementById("chatTitle").textContent=names[agent];}));
-async function submit(){const text=prompt.value.trim();if(!text||send.disabled)return;if(!subscribed){showGate();return;}if(!tg?.initData){addMessage("Mini App бояд аз дохили Telegram кушода шавад.","ai");return;}addMessage(text,"user");prompt.value="";send.disabled=true;const loading=addMessage("ZEHN AI фикр мекунад…","ai");try{const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:tg.initData,message:text,agent})});const data=await res.json();if(res.status===403){subscribed=false;showGate();throw new Error("Барои идома ба канали GAPCUT AI обуна шав.");}if(!res.ok)throw new Error(data.detail||"Request failed");loading.textContent=data.reply;}catch(e){loading.textContent="Хатогӣ: "+e.message;}finally{send.disabled=false;messages.scrollTop=messages.scrollHeight;}}
-send.addEventListener("click",submit);
-prompt.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submit();}});
-document.getElementById("verify").addEventListener("click",checkSubscription);
-checkSubscription();
+(()=>{
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();tg.setHeaderColor("#080808");tg.setBackgroundColor("#080808");}
+const $=id=>document.getElementById(id);let currentAgent="manager",subscribed=false,currentTool="image";
+const agentNames={manager:"AI Manager",developer:"Developer",designer:"Designer",marketer:"Marketer",video_creator:"Video Creator"};
+const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("zehn_"+key)||JSON.stringify(fallback));}catch{return fallback;}};
+const save=(key,val)=>localStorage.setItem("zehn_"+key,JSON.stringify(val));
+let history=load("history",[]),projects=load("projects",[]);
+function go(page){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const target=$("view-"+page);if(target)target.classList.add("active");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.nav===page));if(page==="history")renderHistory();if(page==="projects")renderProjects();if(page==="home")renderRecent();if(page==="profile")renderProfile();if(tg)tg.BackButton.hide();}
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+function showGate(){ $("gate").classList.add("show");}
+function hideGate(){ $("gate").classList.remove("show");}
+async function checkSubscription(){if(!tg?.initData){showGate();$("gateNote").textContent="Mini App-ро аз дохили Telegram кушо.";return false;}$("gateNote").textContent="Узвият санҷида мешавад…";try{const r=await fetch("/api/subscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:tg.initData})});if(!r.ok)throw Error("Санҷиш иҷро нашуд");const d=await r.json();subscribed=!!d.subscribed;if(subscribed)hideGate();else{showGate();$("gateNote").textContent="Обуна ёфт нашуд. Ба канал обуна шав ва дубора санҷ.";}return subscribed;}catch(e){showGate();$("gateNote").textContent="Санҷиш муваффақ нашуд. Баъдтар такрор кун.";return false;}}
+$("verify").addEventListener("click",checkSubscription);
+function renderProfile(){const u=tg?.initDataUnsafe?.user;if(u){$("profileName").textContent=[u.first_name,u.last_name].filter(Boolean).join(" ")||"ZEHN AI User";$("profileHandle").textContent=u.username?"@"+u.username:"Telegram user";$("avatar").textContent=(u.first_name||"Z").slice(0,1).toUpperCase();$("profileAvatar").textContent=(u.first_name||"Z").slice(0,1).toUpperCase();}}
+function addBubble(text,type){const el=document.createElement("div");el.className="bubble "+type;el.textContent=text;$("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight;return el;}
+function recordChat(userText,reply){history.unshift({id:Date.now(),title:userText.slice(0,65),reply,agent:currentAgent,date:new Date().toLocaleString("tg-TJ")});history=history.slice(0,60);save("history",history);renderRecent();}
+async function sendChat(text){if(!subscribed){showGate();return;}if(!text.trim())return;if(!tg?.initData){addBubble("Mini App бояд аз дохили Telegram кушода шавад.","ai");return;}addBubble(text,"user");const loading=addBubble("ZEHN AI фикр мекунад…","ai");try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:tg.initData,message:text,agent:currentAgent})});const d=await r.json();if(r.status===403){subscribed=false;showGate();throw Error("Барои идома ба @gapcutai обуна шав.");}if(!r.ok)throw Error(d.detail||"Хатогӣ");loading.textContent=d.reply;recordChat(text,d.reply);}catch(e){loading.textContent="Хатогӣ: "+e.message;}}
+$("chatSend").addEventListener("click",()=>{const v=$("chatInput").value;$("chatInput").value="";sendChat(v);});
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatSend").click();}});
+$("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value.trim();if(!v)return;$("homePrompt").value="";go("chat");sendChat(v);});
+document.querySelectorAll("[data-agent]").forEach(b=>b.addEventListener("click",()=>{currentAgent=b.dataset.agent;document.querySelectorAll("[data-agent]").forEach(x=>x.classList.toggle("active",x===b));}));
+function renderHistory(){const box=$("historyList");box.innerHTML="";if(!history.length){box.innerHTML='<div class="projectempty"><div class="big">◷</div><b>Таърихи чат холӣ аст</b><p>Пас аз аввалин суҳбат он дар ин ҷо пайдо мешавад.</p></div>';return;}history.forEach(item=>{const b=document.createElement("button");b.className="listrow";b.innerHTML='<span class="listicon">✦</span><span><b></b><small></small></span><span class="arrow">›</span>';b.querySelector("b").textContent=item.title;b.querySelector("small").textContent=item.agent+" · "+item.date;b.addEventListener("click",()=>{go("chat");$("messages").innerHTML="";addBubble(item.title,"user");addBubble(item.reply,"ai");});box.appendChild(b);});}
+function renderRecent(){const box=$("homeRecent");box.innerHTML="";history.slice(0,3).forEach(item=>{const row=document.createElement("div");row.className="listrow";row.innerHTML='<span class="listicon">✦</span><span><b></b><small></small></span>';row.querySelector("b").textContent=item.title;row.querySelector("small").textContent=item.agent+" · "+item.date;box.appendChild(row);});if(!history.length)box.innerHTML='<div class="projectempty"><div class="big">✦</div><b>Ҳоло фаъолият нест</b><p>Аввалин суҳбати худро бо ZEHN AI оғоз кун.</p></div>';}
+function renderProjects(){const box=$("projectList");box.innerHTML="";$("projectCount").textContent=projects.length+" лоиҳа";if(!projects.length){box.innerHTML='<div class="projectempty"><div class="big">▱</div><b>Ҳоло лоиҳа нест</b><p>Номи лоиҳаи навро ворид карда, тугмаи + -ро пахш кун.</p></div>';return;}projects.forEach((p,i)=>{const row=document.createElement("div");row.className="listrow";row.innerHTML='<span class="listicon">▱</span><span><b></b><small></small></span><button style="margin-left:auto;border:0;background:none;color:#c6a365">×</button>';row.querySelector("b").textContent=p.name;row.querySelector("small").textContent=p.date;row.querySelector("button").addEventListener("click",()=>{projects.splice(i,1);save("projects",projects);renderProjects();});box.appendChild(row);});}
+$("addProject").addEventListener("click",()=>{const name=$("projectInput").value.trim();if(!name)return;projects.unshift({name,date:new Date().toLocaleDateString("tg-TJ")});save("projects",projects);$("projectInput").value="";renderProjects();});
+const toolInfo={image:["AI IMAGE STUDIO","Эҷоди тасвир аз рӯи идея","Тавсифи тасвири дилхоҳро навис."],video:["AI VIDEO STUDIO","Тавлиди видео","Саҳна, ҳаракат ва услуби видеоро тавсиф кун."],edit:["AI EDITING STUDIO","Монтаж ва таҳрири видео","Видео ва услуби монтажро тавсиф кун."]};
+function openTool(key){currentTool=key;const x=toolInfo[key];$("toolEyebrow").textContent=x[0];$("toolTitle").textContent=x[1];$("toolDesc").textContent=x[2];$("toolPrompt").value="";$("toolResult").style.display="none";go("tool-detail");}
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
+$("backTools").addEventListener("click",()=>go("tools"));
+$("toolPrepare").addEventListener("click",()=>{const prompt=$("toolPrompt").value.trim();if(!prompt){$("toolResult").style.display="block";$("toolResult").textContent="Аввал тавсифи идеяро навис.";return;}const format=$("toolFormat").value;$("toolResult").style.display="block";$("toolResult").textContent="PROMPT-и омодашуда:\n"+prompt+"\nФормат: "+format+"\n\nИн ҳоло prompt preparation аст; барои генератсияи воқеӣ API бояд пайваст карда шавад.";});
+renderRecent();renderProjects();renderProfile();checkSubscription();
 })();
-</script></body></html>
+</script>
+</body></html>
