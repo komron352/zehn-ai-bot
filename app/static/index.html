@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#090909">
+  <title>ZEHN AI</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#d8b45a;--gold2:#f4d98b;--muted:#929292;--line:#292929}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35280f 0%,#111 36%,var(--bg) 72%);color:#f5f2e9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:18px 15px calc(18px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 20px}
+    .brand{display:flex;gap:11px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#f4d98b,#9b7427);display:grid;place-items:center;color:#17120a;font-weight:900;font-size:19px;box-shadow:0 5px 24px #d8b45a33}
+    .brand h1{font-size:17px;letter-spacing:2.5px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;margin-top:3px}
+    .status{font-size:11px;color:#b7d8a4;border:1px solid #34462d;border-radius:20px;padding:7px 10px}
+    .hero{padding:21px 4px 17px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2.8px;font-weight:700}.hero h2{font-size:29px;line-height:1.12;margin:10px 0 8px;letter-spacing:-.7px}.hero h2 span{color:var(--gold2)}.hero p{color:#aaa;font-size:13px;line-height:1.6;margin:0;max-width:420px}
+    .section-title{font-size:12px;color:#bcb6a8;letter-spacing:1.2px;margin:17px 2px 11px;text-transform:uppercase}
+    .agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .agent{background:linear-gradient(145deg,#1b1b1b,#111);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:#f4f0e7;min-height:91px;cursor:pointer;transition:.18s}
+    .agent.active{border-color:#b38c3e;background:linear-gradient(145deg,#2a2112,#17140e);box-shadow:inset 0 0 0 1px #d8b45a22}
+    .agent .ico{font-size:21px}.agent strong{display:block;font-size:13px;margin-top:8px}.agent small{display:block;color:#96918a;font-size:10px;margin-top:4px}
+    .chat{flex:1;min-height:170px;margin-top:17px;background:#101010;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+    .chathead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;color:#d8c99f}.chathead span:last-child{color:#7e7e7e}
+    #messages{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:135px;max-height:38vh;overflow:auto}
+    .msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .msg.ai{align-self:flex-start;background:#202020;border:1px solid #303030;color:#eee}.msg.user{align-self:flex-end;background:#4b3918;color:#fff3d2}
+    .empty{color:#85817a;text-align:center;font-size:12px;line-height:1.6;margin:auto;padding:18px}
+    .composer{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#141414}
+    textarea{flex:1;resize:none;min-height:43px;max-height:110px;background:#202020;border:1px solid #333;border-radius:12px;padding:12px;color:#fff;font:inherit;font-size:13px;outline:none}
+    textarea:focus{border-color:#9e7b36}.send{width:45px;border:0;border-radius:12px;background:linear-gradient(145deg,#f2d487,#b78a34);color:#17120a;font-size:18px;font-weight:800}
+    .foot{text-align:center;color:#68645c;font-size:10px;padding:13px 0 2px;letter-spacing:.8px}
+    button:disabled{opacity:.5}
+    @media(min-width:600px){.wrap{padding-top:26px}.hero h2{font-size:38px}.agents{grid-template-columns:repeat(4,minmax(0,1fr))}.agent{min-height:105px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">Z</div><div><h1>ZEHN AI</h1><small>INTELLIGENCE • REIMAGINED</small></div></div>
+    <div class="status">● ONLINE</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">YOUR PERSONAL AI WORKSPACE</div>
+    <h2>Фикр кун. <span>Эҷод кун.</span><br>Ба натиҷа рас.</h2>
+    <p>Як фазои зеҳнӣ барои идеяҳо, кор, дизайн, барномасозӣ ва эҷоди контент.</p>
+  </section>
+  <div class="section-title">Мутахассиси худро интихоб кун</div>
+  <section class="agents">
+    <button class="agent active" data-agent="manager"><span class="ico">✦</span><strong>AI Manager</strong><small>Ёрдамчии универсалӣ</small></button>
+    <button class="agent" data-agent="developer"><span class="ico">⌘</span><strong>Developer</strong><small>Код ва технология</small></button>
+    <button class="agent" data-agent="designer"><span class="ico">◈</span><strong>Designer</strong><small>Дизайн ва бренд</small></button>
+    <button class="agent" data-agent="marketer"><span class="ico">↗</span><strong>Marketer</strong><small>Маркетинг ва рушд</small></button>
+    <button class="agent" data-agent="video_creator"><span class="ico">▶</span><strong>Video Creator</strong><small>Видео ва контент</small></button>
+  </section>
+  <section class="chat">
+    <div class="chathead"><span id="chatTitle">✦ AI Manager</span><span>SECURE SESSION</span></div>
+    <div id="messages"><div class="empty">Салом! Ман ZEHN AI ҳастам.<br>Чӣ сохтан ё ҳал кардан мехоҳӣ?</div></div>
+    <div class="composer">
+      <textarea id="prompt" rows="1" placeholder="Паёматро навис..."></textarea>
+      <button class="send" id="send" aria-label="Send">➤</button>
+    </div>
+  </section>
+  <div class="foot">POWERED BY ZEHN AI · BUILT FOR IDEAS</div>
+</div>
+<script>
+(() => {
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor("#090909"); tg.setBackgroundColor("#090909"); }
+  let agent = "manager";
+  const names = {manager:"✦ AI Manager",developer:"⌘ Developer",designer:"◈ Designer",marketer:"↗ Marketer",video_creator:"▶ Video Creator"};
+  const messages = document.getElementById("messages");
+  const prompt = document.getElementById("prompt");
+  const send = document.getElementById("send");
+  document.querySelectorAll(".agent").forEach(button => button.addEventListener("click", () => {
+    document.querySelectorAll(".agent").forEach(item => item.classList.remove("active"));
+    button.classList.add("active"); agent = button.dataset.agent;
+    document.getElementById("chatTitle").textContent = names[agent];
+  }));
+  function addMessage(text, type) {
+    const empty = messages.querySelector(".empty"); if (empty) empty.remove();
+    const el = document.createElement("div"); el.className = "msg " + type; el.textContent = text;
+    messages.appendChild(el); messages.scrollTop = messages.scrollHeight; return el;
+  }
+  async function submit() {
+    const text = prompt.value.trim(); if (!text || send.disabled) return;
+    if (!tg?.initData) { addMessage("Mini App бояд аз дохили Telegram кушода шавад.", "ai"); return; }
+    addMessage(text, "user"); prompt.value = ""; send.disabled = true;
+    const loading = addMessage("ZEHN AI фикр мекунад…", "ai");
+    try {
+      const response = await fetch("/api/chat", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({init_data:tg.initData,message:text,agent})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Request failed");
+      loading.textContent = data.reply;
+    } catch (error) { loading.textContent = "Хатогӣ: " + error.message; }
+    finally { send.disabled = false; messages.scrollTop = messages.scrollHeight; prompt.focus(); }
+  }
+  send.addEventListener("click", submit);
+  prompt.addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); submit(); } });
+})();
+</script>
+</body>
+</html>
