@@ -10,4 +10,8 @@ class Settings:
     ai_base_url: str = os.getenv("AI_BASE_URL", "https://api.openai.com/v1")
     ai_model: str = os.getenv("AI_MODEL", "gpt-4o-mini")
 
+    @property
+    def webapp_url(self) -> str:
+        return f"{self.webhook_url}/app" if self.webhook_url else ""
+
 settings = Settings()
