@@ -1,12 +1,21 @@
+import hashlib
+import hmac
+import json
 import logging
 import time
 from contextlib import asynccontextmanager
+from urllib.parse import parse_qsl
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command, CommandStart
-from aiogram.types import Message, Update
+from aiogram.types import (
+    InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp,
+    Message, Update, WebAppInfo,
+)
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
 from app.config import settings
 from app.ai_service import generate_reply
@@ -22,7 +31,18 @@ bot = Bot(token=settings.bot_token)
 dp = Dispatcher()
 user_agents: dict[int, str] = {}
 last_message_at: dict[int, float] = {}
+api_last_message_at: dict[int, float] = {}
 COOLDOWN_SECONDS = 2.0
+
+def mini_app_keyboard():
+    if not settings.webapp_url:
+        return None
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(
+            text="✨ Open ZEHN AI",
+            web_app=WebAppInfo(url=settings.webapp_url),
+        )
+    ]])
 
 @dp.message(CommandStart())
 async def start_handler(message: Message):
@@ -30,13 +50,9 @@ async def start_handler(message: Message):
     await message.answer(
         "Салом! Ман ZEHN AI ҳастам. 🤖\n"
         "Ёрдамчии зеҳни сунъӣ бо мутахассисони гуногун.\n\n"
-        "/agents — рӯйхати мутахассисон\n"
-        "/developer — барномасоз\n"
-        "/designer — дизайнер\n"
-        "/marketer — маркетолог\n"
-        "/video — созандаи видео\n"
-        "/manager — ёрдамчии умумӣ\n\n"
-        "Саволатро навис."
+        "Барои кушодани интерфейси нав тугмаи поёнро пахш кун.\n"
+        "Ё ин ки саволатро ҳамин ҷо навис.",
+        reply_markup=mini_app_keyboard(),
     )
 
 @dp.message(Command("agents"))
@@ -47,7 +63,8 @@ async def agents_handler(message: Message):
         "🎨 /designer — дизайнер\n"
         "📈 /marketer — маркетолог\n"
         "🎬 /video — AI Video Creator\n"
-        "🧠 /manager — ёрдамчии умумӣ"
+        "🧠 /manager — ёрдамчии умумӣ",
+        reply_markup=mini_app_keyboard(),
     )
 
 @dp.message(Command("manager"))
@@ -73,11 +90,50 @@ async def chat_handler(message: Message):
         await message.answer("Лутфан 2 сония интизор шав.")
         return
     last_message_at[user_id] = now
-
     await bot.send_chat_action(message.chat.id, "typing")
     answer = await generate_reply(message.text, user_agents.get(user_id, "manager"))
     for offset in range(0, len(answer), 4000):
         await message.answer(answer[offset:offset + 4000])
+
+def validate_telegram_init_data(init_data: str) -> dict:
+    if not init_data:
+        raise HTTPException(status_code=401, detail="Telegram initData required")
+    try:
+        values = dict(parse_qsl(init_data, keep_blank_values=True))
+        received_hash = values.pop("hash", "")
+        if not received_hash:
+            raise ValueError("Missing hash")
+        data_check_string = "\n".join(
+            f"{key}={value}" for key, value in sorted(values.items())
+        )
+        secret_key = hmac.new(
+            key=b"WebAppData",
+            msg=settings.bot_token.encode(),
+            digestmod=hashlib.sha256,
+        ).digest()
+        calculated_hash = hmac.new(
+            key=secret_key,
+            msg=data_check_string.encode(),
+            digestmod=hashlib.sha256,
+        ).hexdigest()
+        if not hmac.compare_digest(calculated_hash, received_hash):
+            raise ValueError("Invalid signature")
+        auth_date = int(values.get("auth_date", "0"))
+        if time.time() - auth_date > 86400 or auth_date > time.time() + 60:
+            raise ValueError("Expired initData")
+        user = json.loads(values.get("user", "{}"))
+        if not user.get("id"):
+            raise ValueError("Missing Telegram user")
+        return user
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=401, detail="Invalid Telegram initData")
+
+class MiniAppChatRequest(BaseModel):
+    init_data: str = Field(min_length=1)
+    message: str = Field(min_length=1, max_length=6000)
+    agent: str = "manager"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -87,19 +143,51 @@ async def lifespan(app: FastAPI):
             secret_token=settings.webhook_secret or None,
             allowed_updates=dp.resolve_used_update_types(),
         )
-        logger.info("Telegram webhook configured")
+        if settings.webapp_url:
+            await bot.set_chat_menu_button(
+                menu_button=MenuButtonWebApp(
+                    text="ZEHN AI",
+                    web_app=WebAppInfo(url=settings.webapp_url),
+                )
+            )
+        logger.info("Telegram webhook and Mini App menu configured")
     yield
     await bot.session.close()
 
-app = FastAPI(title="ZEHN AI", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="ZEHN AI", version="0.2.0", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 @app.get("/")
 async def root():
-    return {"name": "ZEHN AI", "status": "running"}
+    return {"name": "ZEHN AI", "status": "running", "mini_app": "/app"}
+
+@app.get("/app")
+async def mini_app():
+    from fastapi.responses import FileResponse
+    return FileResponse("app/static/index.html")
 
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+@app.get("/api/agents")
+async def list_agents():
+    return [
+        {"id": key, "title": value["title"]}
+        for key, value in AGENTS.items()
+    ]
+
+@app.post("/api/chat")
+async def mini_app_chat(payload: MiniAppChatRequest):
+    user = validate_telegram_init_data(payload.init_data)
+    user_id = int(user["id"])
+    now = time.monotonic()
+    if now - api_last_message_at.get(user_id, 0) < COOLDOWN_SECONDS:
+        raise HTTPException(status_code=429, detail="Please wait a moment.")
+    api_last_message_at[user_id] = now
+    agent_key = payload.agent if payload.agent in AGENTS else "manager"
+    answer = await generate_reply(payload.message, agent_key)
+    return {"reply": answer, "agent": agent_key}
 
 @app.post("/telegram/webhook")
 async def telegram_webhook(
