@@ -38,15 +38,15 @@ COOLDOWN_SECONDS = 2.0
 
 def membership_keyboard():
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="📢 Ба канали GAPCUT AI обуна шав", url=CHANNEL_URL)],
-        [InlineKeyboardButton(text="✅ Обуна шудам — Санҷиш", callback_data="check_subscription")],
+        [InlineKeyboardButton(text="📢 Подписаться на канал GAPCUT AI", url=CHANNEL_URL)],
+        [InlineKeyboardButton(text="✅ Я подписался — Проверить", callback_data="check_subscription")],
     ])
 
 def app_keyboard():
     if not settings.webapp_url:
         return None
     return InlineKeyboardMarkup(inline_keyboard=[[
-        InlineKeyboardButton(text="✦ Кушодани ZEHN AI", web_app=WebAppInfo(url=settings.webapp_url))
+        InlineKeyboardButton(text="✦ Открыть ZEHN AI", web_app=WebAppInfo(url=settings.webapp_url))
     ]])
 
 async def is_subscribed(user_id: int) -> bool:
@@ -61,10 +61,10 @@ async def is_subscribed(user_id: int) -> bool:
 
 async def show_subscription_gate(message: Message):
     await message.answer(
-        "🔐 Барои истифодаи ZEHN AI аввал ба канали расмии мо обуна шав.\n\n"
-        "1. Ба канали GAPCUT AI даро.\n"
-        "2. Обуна шав.\n"
-        "3. Тугмаи «Обуна шудам — Санҷиш»-ро пахш кун.",
+        "🔐 Чтобы пользоваться ZEHN AI, подпишитесь на наш официальный канал.\n\n"
+        "1. Откройте канал GAPCUT AI.\n"
+        "2. Подпишитесь на канал.\n"
+        "3. Нажмите «Я подписался — Проверить».",
         reply_markup=membership_keyboard(),
     )
 
@@ -76,9 +76,9 @@ async def require_subscription(message: Message) -> bool:
 
 async def send_welcome(message: Message):
     await message.answer(
-        "Салом! Ман ZEHN AI ҳастам. ✦\n"
-        "Фазои зеҳнии ту барои идея, код, дизайн, маркетинг ва видео.\n\n"
-        "Барои оғоз тугмаи зерро пахш кун.",
+        "Здравствуйте! Я ZEHN AI. ✦\n"
+        "Ваше пространство для идей, программирования, дизайна, маркетинга и видео.\n\n"
+        "Нажмите кнопку ниже, чтобы начать.",
         reply_markup=app_keyboard(),
     )
 
