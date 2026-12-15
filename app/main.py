@@ -234,6 +234,7 @@ async def mini_app():
     return FileResponse("app/static/index.html", headers={"Cache-Control":"no-store, no-cache, must-revalidate, max-age=0","Pragma":"no-cache","Expires":"0"})
 
 @app.get("/health")
+@app.head("/health")
 async def health():
     return {"status": "ok"}
 
