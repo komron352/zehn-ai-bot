@@ -231,7 +231,7 @@ async def root():
 @app.get("/app")
 async def mini_app():
     from fastapi.responses import FileResponse
-    return FileResponse("app/static/index.html")
+    return FileResponse("app/static/index.html", headers={"Cache-Control":"no-store, no-cache, must-revalidate, max-age=0","Pragma":"no-cache","Expires":"0"})
 
 @app.get("/health")
 async def health():
