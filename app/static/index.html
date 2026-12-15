@@ -177,9 +177,9 @@ function applyLanguage(lang){
  Object.entries(placeholders).forEach(([id,vals])=>{const el=$(id);if(el)el.placeholder=vals[lang]||vals.ru;});
  const soon=lang==="ru"?"СКОРО":lang==="en"?"SOON":"БА НАЗДИКӢ";
  document.querySelectorAll(".quick[data-tool] small,.toolcard[data-tool] .toolbadge").forEach(el=>el.textContent=soon);
- save("language",lang);
+ save("language_v2",lang);
 }
-const initialLang=load("language","ru");
+const initialLang=load("language_v2","ru");
 $("languageSelect").value=initialLang;$("languageSelectProfile").value=initialLang;
 $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 $("languageSelectProfile").addEventListener("change",e=>applyLanguage(e.target.value));
