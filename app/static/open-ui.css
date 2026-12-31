@@ -1,0 +1,69 @@
+/* ZEHN AI — Open UI-inspired interaction layer.
+   Original implementation for this project; no third-party UI code is vendored. */
+:root{
+  --ui-ease:cubic-bezier(.2,.75,.25,1);
+  --ui-fast:160ms;
+  --ui-medium:260ms;
+}
+button,.quick,.toolcard,.listrow,.agentpill,.profilecard,.projectempty{
+  -webkit-tap-highlight-color:transparent;
+}
+.quick,.toolcard,.listrow,.agentpill,.primary,.secondary,.navbtn,
+.chatcomposer button,.promptbox button{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  transition:
+    transform var(--ui-fast) var(--ui-ease),
+    border-color var(--ui-medium) var(--ui-ease),
+    background-color var(--ui-medium) var(--ui-ease),
+    box-shadow var(--ui-medium) var(--ui-ease),
+    color var(--ui-medium) var(--ui-ease);
+}
+.quick:hover,.toolcard:hover,.listrow:hover{
+  border-color:#8d6b35;
+  box-shadow:0 10px 28px #0006,0 0 0 1px #d6ad5510 inset;
+  transform:translateY(-2px);
+}
+.agentpill:hover{border-color:#8d6b35;color:#ffe4a4}
+.primary:hover,.promptbox button:hover,.chatcomposer button:hover{
+  box-shadow:0 7px 24px #d6a84a38;
+  filter:brightness(1.06);
+}
+.navbtn{border-radius:12px}
+.navbtn:active,.quick:active,.toolcard:active,.listrow:active,
+.agentpill:active,.primary:active,.secondary:active{
+  transform:scale(.975);
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible,
+select:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--gold2);
+  outline-offset:3px;
+}
+.hero{
+  box-shadow:inset 0 0 42px #e2b95f12,0 16px 42px #0005;
+}
+.quick,.toolcard,.listrow,.profilecard,.projectempty,.chatlayout{
+  box-shadow:0 5px 18px #0002;
+}
+.chatlayout{transition:border-color var(--ui-medium) var(--ui-ease),box-shadow var(--ui-medium) var(--ui-ease)}
+.chatlayout:focus-within{border-color:#806333;box-shadow:0 14px 38px #0008,0 0 0 1px #d6ad5510}
+.messages{scroll-behavior:smooth;overscroll-behavior:contain}
+.bottomnav{backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+.navbtn[aria-current="page"]{color:var(--gold2);background:linear-gradient(180deg,#e2b95f12,transparent)}
+.ui-ripple{
+  position:absolute;z-index:3;pointer-events:none;border-radius:50%;
+  width:18px;height:18px;background:#ffe2a0;
+  opacity:.26;transform:translate(-50%,-50%) scale(0);
+  animation:ui-ripple 520ms var(--ui-ease) forwards;
+}
+@keyframes ui-ripple{
+  to{transform:translate(-50%,-50%) scale(11);opacity:0}
+}
+@media(hover:none){
+  .quick:hover,.toolcard:hover,.listrow:hover{transform:none;box-shadow:0 5px 18px #0002}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .ui-ripple{display:none}
+}
